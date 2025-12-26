@@ -1,0 +1,64 @@
+# Chatbot Components
+
+The chatbot components category contains the core building blocks for conversational AI interfaces. These components implement the **Conversation** aspect of the RICH paradigm, providing clear, accessible, and performant message display for AI interactions.
+
+## Overview
+
+Chatbot components handle the display and management of conversational content between users and AI systems. They are designed to handle various message types, including text, streaming responses, and multi-part messages with sources or reasoning content. The components prioritize accessibility with proper ARIA attributes and keyboard navigation support.
+
+This category is aligned with Ant Design X's @ant-design/x Intelligent Interface Framework, providing compatible components that can be used alongside or as alternatives to Ant Design X's native conversation components. The implementation follows the same design principles while offering additional flexibility for different project requirements.
+
+## Components
+
+This category includes the following components that work together to create complete conversational interfaces:
+
+The **Conversation** component serves as the main container for displaying chat messages in a scrollable timeline. It manages message grouping, auto-scrolling, and accessibility announcements for new messages. The component supports multiple visual variants and integrates seamlessly with other chatbot components to create cohesive chat experiences.
+
+The **Message** component provides individual message rendering with support for different roles (user, assistant, system), status indicators, and content streaming. It includes accessibility features for announcing message status and content changes to assistive technologies.
+
+## Ant Design X Integration
+
+AI-Subcomponent's chatbot components are designed to integrate seamlessly with the Ant Design X ecosystem. The components share compatible data structures with @ant-design/x, allowing developers to combine components from both libraries based on specific requirements.
+
+### Data Format Compatibility
+
+Messages passed to AI-Subcomponent components conform to the same interface expected by Ant Design X conversation components:
+
+```typescript
+interface Message {
+  id: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  timestamp: Date;
+  status?: 'sent' | 'loading' | 'streaming' | 'error';
+  sources?: Source[];
+}
+```
+
+This compatibility enables scenarios where AI-Subcomponent provides specialized display components while using Ant Design X for core conversation management, or vice versa.
+
+### Component Equivalents
+
+| AI-Subcomponent | Ant Design X @ant-design/x | Description |
+|-----------------|---------------------------|-------------|
+| Conversation | Conversation | Main chat interface container |
+| Message | ChatItem | Individual message rendering |
+| ModelSelector | ModelSelector | AI model selection |
+
+## RICH Paradigm Integration
+
+These components embody the Conversation principle of the RICH paradigm by providing clear visual distinction between message types, supporting multi-modal content, and ensuring accessibility for all users. The design follows established patterns for conversational interfaces while maintaining consistency with the broader AI-Subcomponent library.
+
+Messages are structured to clearly indicate their origin and purpose, with visual and semantic differentiation between user and assistant contributions. The streaming support enables real-time content display as AI responses generate, creating a more engaging user experience that mirrors natural conversation flow.
+
+### Role Principle Implementation
+
+The Role principle manifests through clear visual and semantic distinction between user and assistant messages. User messages use distinctive styling that emphasizes their origin, while assistant messages present a different visual treatment that clearly indicates AI-generated content. Status indicators communicate the current state of message generation, whether the message is being streamed, loading, or encountered an error.
+
+### Conversation Principle Implementation
+
+The Conversation principle ensures that messages flow naturally within the interface, maintaining temporal and contextual relationships between exchanges. The Conversation component manages scroll position and focus to keep the current interaction in view while preserving access to conversation history. Timestamps and visual grouping help users maintain orientation within multi-turn conversations.
+
+### Hybrid UI Principle Implementation
+
+Chatbot components support mixed content types within messages, enabling AI responses that combine text, code, images, and other rich content. The Message component provides integration points for specialized display components like CodeBlock and Sources, allowing seamless rendering of heterogeneous AI output.

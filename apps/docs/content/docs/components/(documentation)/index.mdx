@@ -1,0 +1,60 @@
+# AI-Subcomponent Documentation
+
+AI-Subcomponent is a comprehensive React component library built on top of shadcn/ui, designed specifically for building AI-native applications. This library integrates the principles of Ant Design X's RICH paradigm (Role, Intention, Conversation, Hybrid UI) to provide accessible, performant, and delightful user experiences for AI interfaces.
+
+## Overview
+
+The AI-Subcomponent library provides a rich set of components tailored for conversational AI applications, including chat interfaces, loading states, reasoning displays, and various UI elements that enhance the user experience when interacting with AI systems. The library is built with TypeScript, React, and Tailwind CSS, ensuring type safety, component reusability, and flexible styling.
+
+The library follows a design philosophy centered on four key principles derived from the RICH paradigm. These principles guide the development and usage of all components within the library, ensuring consistency and quality across applications.
+
+## Installation
+
+To install AI-Subcomponent in your project, you can use the package manager of your choice. The library is designed to work seamlessly with existing React projects that have Tailwind CSS configured. Before installation, ensure that your project meets the following requirements: React 18 or higher, TypeScript 5.0 or higher, and Tailwind CSS 3.4 or higher.
+
+```bash
+# Using npm
+npm install @ai-subcomponent/core @ai-subcomponent/ui
+
+# Using pnpm
+pnpm add @ai-subcomponent/core @ai-subcomponent/ui
+
+# Using yarn
+yarn add @ai-subcomponent/core @ai-subcomponent/ui
+```
+
+After installation, you can import components from the library and use them in your React application. Each component is exported individually, allowing for tree-shaking and reducing bundle size in production applications.
+
+## Design Tokens
+
+AI-Subcomponent provides a comprehensive set of design tokens that ensure visual consistency across all components. These tokens are designed to be compatible with Ant Design's ConfigProvider, enabling seamless integration with existing Ant Design projects. The design tokens cover color, spacing, typography, and other essential design properties that define the visual language of the library.
+
+```typescript
+import { useDesignTokens } from '@ai-subcomponent/core';
+
+function MyComponent() {
+  const tokens = useDesignTokens();
+  
+  return (
+    <div style={{ color: tokens.colorText }}>
+      Content with design tokens
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+Accessibility is a core tenet of AI-Subcomponent. All components are built following WCAG 2.1 AA guidelines, ensuring that applications built with this library are usable by people with diverse abilities. Components include proper ARIA attributes, keyboard navigation support, and screen reader announcements for dynamic content.
+
+The library implements several accessibility patterns consistently across components. Loading states use role="status" and aria-label to announce progress to screen readers. Conversation components use aria-live regions to announce new messages. Interactive elements have proper focus management and keyboard interaction patterns. Color choices meet contrast ratio requirements for text readability.
+
+## Component Categories
+
+The AI-Subcomponent library organizes components into logical categories based on their function within AI applications. These categories align with the RICH paradigm, making it easy to find the right component for your specific use case. The chatbot category includes components for displaying conversations and messages. The input category provides components for user input, including text areas and prompt suggestions. The display category offers components for showing AI-generated content, such as code blocks and images. The loading category includes skeleton screens and progress indicators. The feedback category provides components for user feedback, including confirmations and tool invocations.
+
+## Getting Started
+
+To get started with AI-Subcomponent, we recommend exploring the component documentation in the order that matches your application's needs. For chat applications, begin with the Conversation and Message components. For input handling, explore the PromptInput and Suggestion components. For displaying AI responses, check out the CodeBlock, Image, and Artifact components. For loading states, use the Loader and Shimmer components. For feedback and confirmation, explore the Confirmation and Tool components.
+
+Each component documentation page includes comprehensive API references, usage examples, and accessibility notes. We encourage you to review the accessibility guidelines section to ensure your implementation follows best practices for inclusive design.

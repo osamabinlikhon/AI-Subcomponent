@@ -1,0 +1,414 @@
+# PromptInput
+
+The PromptInput component provides a sophisticated text input interface designed specifically for conversational AI applications. This component implements the Intention and Hybrid UI aspects of the RICH paradigm, focusing on helping users express their needs clearly while balancing traditional text input with graphical control elements.
+
+## Overview
+
+The PromptInput component extends standard text area functionality with features tailored for AI interaction scenarios. It supports multi-line input with auto-resizing behavior, keyboard shortcuts for efficient interaction, suggestion mechanisms that guide users toward effective queries, attachment handling for file uploads, and comprehensive accessibility features that ensure all users can effectively communicate with AI systems.
+
+The component architecture prioritizes both user experience and developer flexibility. Built-in features address common AI interface patterns while remaining customizable through props and children. The component manages its own state for interactive features like suggestion display while providing callbacks for integration with external systems, data stores, and API interactions.
+
+The component integrates naturally with Ant Design X's @ant-design/x Input patterns, offering compatible APIs with extended features for AI-specific use cases. This compatibility enables developers to choose between components based on specific requirements or to mix components from both libraries within the same application interface.
+
+## Ant Design X Integration
+
+The PromptInput component serves as an enhanced alternative to Ant Design X's @ant-design/x Input component, designed specifically for AI conversational contexts. While the Ant Design X Input provides general-purpose text input functionality, PromptInput adds AI-specific features including suggestion management, attachment handling, model selection, and streaming response controls.
+
+Both components share compatible data binding patterns and support similar accessibility features. The PromptInput component extends this foundation with additional props and callbacks that address AI interface requirements. Applications can use PromptInput for the main conversation input while using Ant Design X components for other input needs throughout the interface.
+
+```tsx
+import { PromptInput } from '@ai-subcomponent/ui';
+import { Input } from 'antd';
+
+// PromptInput for conversation input with AI-specific features
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={sendMessage}
+  suggestions={suggestedPrompts}
+/>
+
+// Ant Design X Input for other form inputs
+<Input
+  value={searchQuery}
+  onChange={setSearchQuery}
+  placeholder="Search..."
+/>
+```
+
+## Import
+
+```tsx
+import { PromptInput } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The fundamental usage pattern involves providing controlled value and callback props to the PromptInput component, which handles all rendering and interaction logic internally. The component provides a ready-to-use input interface that can be dropped into any chat application.
+
+```tsx
+import { PromptInput } from '@ai-subcomponent/ui';
+import { useState } from 'react';
+
+export default function ChatInterface() {
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = (value) => {
+    console.log('Sending message:', value);
+    setMessage('');
+  };
+
+  return (
+    <PromptInput
+      value={message}
+      onChange={setMessage}
+      onSubmit={handleSubmit}
+      placeholder="Ask AI anything..."
+    />
+  );
+}
+```
+
+## Props API
+
+### Core Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| value | string | required | Controlled value for the input |
+| onChange | (value: string) => void | required | Callback when input value changes |
+| onSubmit | (value: string) => void | required | Callback when user submits a message |
+| onStop | () => void | undefined | Callback to stop streaming response |
+| placeholder | string | 'Ask AI anything...' | Placeholder text when input is empty |
+| disabled | boolean | false | Whether the input is disabled |
+| loading | boolean | false | Whether to show loading state with stop button |
+
+### Suggestion Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| suggestions | string[] | [] | Array of suggested prompts to display |
+| onSuggestionClick | (suggestion: string) => void | undefined | Callback when a suggestion is clicked |
+| showSuggestions | 'always' \| 'focus' \| 'never' | 'focus' | When to display suggestions |
+| suggestionDirection | 'up' \| 'down' | 'up' | Direction for suggestions dropdown |
+
+### Attachment Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| attachments | Array | [] | Array of attached files |
+| onAttach | () => void | undefined | Callback when attach button is clicked |
+| onRemoveAttachment | (id: string) => void | undefined | Callback when an attachment is removed |
+| maxAttachments | number | 5 | Maximum number of attachments |
+
+### Model Selection Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| availableModels | Array | [] | Array of available AI models |
+| selectedModel | string | undefined | Currently selected model ID |
+| onModelChange | (modelId: string) => void | undefined | Callback when model selection changes |
+| showModelSelector | boolean | false | Whether to show model selector |
+
+### Action Button Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| submitButtonText | string | 'Send' | Text for submit button |
+| showSubmitButton | boolean | true | Whether to show submit button |
+| showStopButton | boolean | true | Whether to show stop button during loading |
+| stopButtonText | string | 'Stop' | Text for stop button |
+| actions | React.ReactNode | undefined | Custom action buttons |
+
+### Accessibility Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| ariaLabel | string | 'Message input' | ARIA label for the component |
+| ariaDescribedBy | string | undefined | ARIA described by ID reference |
+
+### Performance Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| debounceChange | number | undefined | Debounce delay for change callback |
+
+## Keyboard Shortcuts
+
+The PromptInput component supports several keyboard shortcuts for efficient interaction, implementing the Intention principle by enabling power users to navigate and submit quickly while providing discoverable alternatives for new users.
+
+### Submit Shortcut
+
+The primary submit shortcut uses Cmd+Enter or Ctrl+Enter, allowing users to submit messages without moving their hands from the keyboard home position. This shortcut is documented in the interface through a visible hint below the input area, helping new users discover the feature while remaining unobtrusive for experienced users.
+
+```tsx
+// Press Cmd+Enter or Ctrl+Enter to submit
+// Press Shift+Enter for new line (default textarea behavior)
+```
+
+### Suggestion Navigation
+
+When suggestions are displayed, arrow keys navigate through the suggestion list. The Up and Down arrows cycle through available suggestions, with visual highlighting indicating the currently selected option. Pressing Enter selects the highlighted suggestion, and Escape dismisses the suggestion list.
+
+### Focus Management
+
+Tab navigation moves focus naturally through the input area and associated controls. The component maintains appropriate focus order so users can access all features including the attachment button, model selector, and action buttons using keyboard navigation alone.
+
+## Intention Features
+
+The Intention principle manifests through several features that help users express their needs clearly and effectively. These features reduce friction in the user-AI communication process while maintaining user agency and creative control.
+
+### Suggestion Chips
+
+Suggestion chips provide quick-reply options that guide users toward effective queries. When showSuggestions is set to 'always', suggestion chips appear below the input area as clickable buttons. This feature helps users who may not know what to ask, providing starting points that can be customized or refined.
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSubmit}
+  suggestions={[
+    'Explain quantum computing simply',
+    'Write a Python function for sorting',
+    'What are the best practices for React hooks?',
+  ]}
+  showSuggestions="always"
+/>
+```
+
+### Suggestion Dropdown
+
+For more space-constrained interfaces, the suggestion dropdown provides on-demand access to suggestions. The dropdown appears when the input receives focus or when the user begins typing, depending on configuration. Keyboard navigation enables quick selection without using a pointing device.
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSubmit}
+  suggestions={contextualSuggestions}
+  showSuggestions="focus"
+  suggestionDirection="down"
+/>
+```
+
+### Model Selection
+
+The model selector enables users to choose which AI model handles their request, supporting the Intention principle by allowing users to match query complexity with appropriate model capabilities. Models display with their names and optional descriptions, helping users make informed selections.
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSubmit}
+  showModelSelector={true}
+  availableModels={[
+    { id: 'fast', name: 'Fast Model', description: 'Quick responses for simple queries' },
+    { id: 'smart', name: 'Smart Model', description: 'Detailed responses for complex queries' },
+  ]}
+  selectedModel={selectedModel}
+  onModelChange={setSelectedModel}
+/>
+```
+
+## Hybrid UI Features
+
+The Hybrid UI principle addresses the mixed nature of AI interfaces, which combine traditional text input with graphical controls for attachments, model selection, and action buttons. The PromptInput component balances these elements to create a cohesive input experience.
+
+### Attachment Support
+
+The attachment feature enables users to include files with their messages, supporting scenarios where AI analysis requires additional context or reference materials. The attachment button appears when an onAttach callback is provided, and attached files display as chips with remove buttons.
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSubmit}
+  attachments={attachedFiles}
+  onAttach={handleAttach}
+  onRemoveAttachment={removeFile}
+  maxAttachments={3}
+/>
+```
+
+### Action Buttons
+
+The component supports both built-in and custom action buttons. Built-in buttons include the submit button for sending messages and the stop button for interrupting streaming responses. Custom actions can be provided through the actions prop, enabling integration with additional features like voice input, emoji selection, or formatting options.
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSubmit}
+  actions={
+    <button onClick={handleVoiceInput} aria-label="Voice input">
+      <MicrophoneIcon />
+    </button>
+  }
+/>
+```
+
+### Loading and Stop States
+
+During streaming responses, the component displays a loading state with a stop button instead of the submit button. This visual transition clearly communicates that the AI is processing and provides an escape hatch for users who want to cancel a lengthy response. The stop button includes both icon and text labels for accessibility.
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSubmit}
+  onStop={handleStop}
+  loading={isStreaming}
+  stopButtonText="Stop generating"
+/>
+```
+
+## Auto-Resize Behavior
+
+The PromptInput component automatically adjusts its height based on content, growing as users type while respecting a maximum height constraint. This behavior supports multi-line input without requiring users to manually adjust the interface, creating a natural writing experience that adapts to content length.
+
+The auto-resize implementation uses a controlled approach that updates height based on scroll height, with a maximum cap to prevent the input from consuming excessive screen space. When content exceeds the maximum height, a vertical scrollbar appears within the input area, maintaining access to all content while preserving interface layout.
+
+```tsx
+// Auto-resize behavior is built-in
+// Maximum height defaults to 200px
+// Content exceeding maximum shows scrollbar
+```
+
+## Accessibility Features
+
+### ARIA Attributes
+
+The PromptInput component implements comprehensive ARIA attributes to ensure full accessibility for assistive technology users. The component container uses role="form" to identify it as a form input region. The textarea includes aria-autocomplete, aria-controls, and aria-expanded attributes that communicate suggestion list state. Active suggestion tracking uses aria-activedescendant for screen reader users navigating the suggestion list.
+
+### Screen Reader Announcements
+
+The component coordinates with parent components to provide appropriate screen reader announcements for state changes. When suggestions appear or disappear, screen readers receive aria-expanded updates. When the loading state activates, the stop button becomes available and announced. Copy and attachment actions trigger status announcements so users understand action results.
+
+### Keyboard Navigation
+
+All interactive elements within the PromptInput component are keyboard accessible. The textarea supports standard textarea navigation plus suggestion navigation with arrow keys. Buttons for attachments, submit, stop, and custom actions all respond to Enter and Space key activation. Focus management ensures that keyboard users can move efficiently through the input and associated controls.
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSubmit}
+  ariaLabel="Chat message input"
+  ariaDescribedBy="input-instructions"
+/>
+```
+
+## Controlled vs Uncontrolled
+
+The PromptInput component operates as a controlled component, requiring value and onChange props for full functionality. This design supports integration with state management solutions, form libraries, and external data sources. The controlled pattern ensures consistent behavior across different usage contexts and enables features like input validation and real-time feedback.
+
+```tsx
+// Controlled pattern (required)
+function ControlledInput() {
+  const [value, setValue] = useState('');
+  
+  return (
+    <PromptInput
+      value={value}
+      onChange={setValue}
+      onSubmit={handleSubmit}
+    />
+  );
+}
+```
+
+## Examples
+
+### Basic Chat Input
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSend}
+  placeholder="Type your message..."
+/>
+```
+
+### With Suggestions
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSend}
+  onSuggestionClick={handleSuggestion}
+  suggestions={suggestedPrompts}
+  showSuggestions="always"
+/>
+```
+
+### With Attachments
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSend}
+  attachments={files}
+  onAttach={handleAttach}
+  onRemoveAttachment={removeFile}
+/>
+```
+
+### With Model Selection
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSend}
+  showModelSelector={true}
+  availableModels={models}
+  selectedModel={currentModel}
+  onModelChange={setModel}
+/>
+```
+
+### Full Configuration
+
+```tsx
+<PromptInput
+  value={message}
+  onChange={setMessage}
+  onSubmit={handleSend}
+  onStop={handleStop}
+  placeholder="Ask AI anything..."
+  suggestions={suggestions}
+  onSuggestionClick={useSuggestion}
+  showSuggestions="focus"
+  suggestionDirection="up"
+  attachments={files}
+  onAttach={handleAttach}
+  onRemoveAttachment={removeFile}
+  showModelSelector={true}
+  availableModels={models}
+  selectedModel={selectedModel}
+  onModelChange={setModel}
+  loading={isStreaming}
+  submitButtonText="Send"
+  stopButtonText="Stop"
+  debounceChange={300}
+/>
+```
+
+## Best Practices
+
+When implementing PromptInput, several best practices ensure optimal user experience and accessibility. Provide helpful placeholder text that guides users on what they can ask, considering the specific capabilities of your AI system. Offer relevant suggestions based on conversation context, user history, or common query patterns.
+
+Implement reasonable character limits to prevent abuse while accommodating typical query lengths. Clear the input after submission to provide clear feedback that the message was sent, but consider preserving content for a moment before clearing to prevent accidental loss.
+
+For accessibility, always provide meaningful aria-labels for custom actions. Ensure keyboard navigation works in both single-line and multi-line modes. Test with various screen readers to verify that suggestion navigation and state changes are announced correctly. Consider providing a keyboard shortcut reference that is accessible to screen readers.
+
+Consider mobile users by supporting touch interactions for all features including suggestion selection and attachment management. The auto-resize behavior should work smoothly on mobile devices without causing scroll interference with the page.
+
+## Related Components
+
+The PromptInput component integrates with several other library components to create complete conversational experiences. The Conversation component displays messages submitted through PromptInput. The Suggestion component provides similar quick-reply functionality for use outside the input context. The Loader component can indicate processing states while PromptInput is disabled during streaming responses.
+
+The component also works alongside Ant Design X components including the Input component for form inputs, the Upload component for file uploads, and the Select component for model selection when using Ant Design X patterns instead of built-in model selection.

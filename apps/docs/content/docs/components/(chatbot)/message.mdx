@@ -1,0 +1,281 @@
+# Message
+
+The Message component provides individual message rendering within conversational AI interfaces. This component implements the Role and Conversation aspects of the RICH paradigm, establishing clear visual and semantic distinction between different message types while maintaining accessibility and performance for streaming content.
+
+## Overview
+
+The Message component serves as the foundational unit for displaying conversational content in AI applications. It handles the rendering of individual messages with full support for different sender roles, status indicators, source attribution, and reasoning content. The component architecture prioritizes both visual clarity and technical performance, particularly for streaming content scenarios where messages update incrementally as AI responses generate.
+
+The component implements comprehensive accessibility features that ensure users of assistive technologies can effectively engage with conversational content. This includes proper ARIA attributes, keyboard navigation support, and screen reader announcements for status changes and content updates. The accessibility implementation follows WCAG 2.1 AA guidelines and anticipates compliance with emerging accessibility standards for dynamic content.
+
+Performance optimization is built into the component's core architecture. The shouldUpdate prop enables fine-grained control over re-rendering behavior during streaming content updates, preventing unnecessary component updates that could impact user interface responsiveness. This optimization is particularly valuable for applications that handle lengthy AI responses or support real-time streaming updates.
+
+## Ant Design X Integration
+
+The Message component is designed as a functional equivalent to Ant Design X's @ant-design/x ChatItem component. The two components share compatible data structures and API patterns, enabling developers to choose between them based on specific project requirements or to use them interchangeably within the same application.
+
+Both components expect message objects with role, content, and timestamp properties, and both support similar visual customization through role-based styling. The Message component extends this compatibility with additional features including reasoning content display and enhanced accessibility features, making it suitable for applications with more complex conversational requirements.
+
+```tsx
+import { Message } from '@ai-subcomponent/ui';
+import { ChatItem } from '@ant-design/x';
+
+// Both components accept compatible message formats
+const message = {
+  id: 'msg-1',
+  role: 'assistant',
+  content: 'Here is my response...',
+  timestamp: new Date(),
+  status: 'streaming',
+};
+
+// Use AI-Subcomponent Message
+<Message {...message} />
+
+// Or Ant Design X ChatItem
+<ChatItem {...message} />
+```
+
+## Import
+
+```tsx
+import { Message } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The fundamental usage pattern involves passing message data to the Message component, which handles all rendering and interaction logic internally. Messages are automatically styled according to their role, with user messages distinguished from assistant messages through visual treatment that aligns with the library design system.
+
+```tsx
+import { Message } from '@ai-subcomponent/ui';
+
+const userMessage = {
+  id: 'msg-1',
+  role: 'user',
+  content: 'Hello, I need help understanding the RICH paradigm.',
+  timestamp: new Date(),
+};
+
+export default function ChatMessage() {
+  return <Message {...userMessage} />;
+}
+```
+
+## Props API
+
+### Core Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| id | string | required | Unique identifier for the message |
+| role | 'user' \| 'assistant' \| 'system' | required | Sender role determining visual styling |
+| content | React.ReactNode | required | Message content to display |
+| timestamp | Date | undefined | Message creation timestamp |
+| status | 'streaming' \| 'complete' \| 'error' | 'complete' | Current message status |
+| className | string | undefined | Additional CSS classes |
+
+### Role Presentation Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| avatar | React.ReactNode | undefined | Custom avatar element |
+| name | string | undefined | Display name shown in message header |
+| roleColor | string | undefined | Custom color for role styling |
+
+### Conversation Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| showTimestamp | boolean | true | Whether to display timestamp |
+| showStatus | boolean | true | Whether to display status indicator |
+
+### AI-Specific Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| reasoning | string | undefined | AI reasoning content to display |
+| sources | Array | undefined | Source attribution data |
+| actions | React.ReactNode | undefined | Custom action buttons |
+| onCopy | () => void | undefined | Callback when copy is triggered |
+| onRegenerate | () => void | undefined | Callback when regenerate is triggered |
+
+### Performance Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| shouldUpdate | (prevProps: MessageProps) => boolean | undefined | Custom update logic for streaming |
+
+### Accessibility Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| ariaLabel | string | undefined | Custom ARIA label for the message |
+
+## Role-Based Styling
+
+The Message component implements distinct visual treatments for each message role, following the Role principle of the RICH paradigm. This visual differentiation helps users immediately recognize the source of each message while maintaining a cohesive overall appearance.
+
+### User Messages
+
+User messages appear with the primary brand color background, typically in blue tones, creating clear visual distinction from AI-generated content. The message bubble uses rounded corners with a distinctive bottom-right corner treatment that visually anchors the message to the user identity. User messages align to the right side of the conversation container, reinforcing their origin.
+
+### Assistant Messages
+
+Assistant messages present a neutral appearance with a white background and subtle border, positioning them visually as the AI contribution to the conversation. The bottom-left corner of the message bubble features distinctive rounding that anchors the message to the assistant identity. Assistant messages align to the left side of the conversation container, creating a natural conversational flow.
+
+### System Messages
+
+System messages receive special treatment with a centered alignment and warning-color background that signals their informational nature. These messages typically contain metadata, notifications, or conversation state changes rather than conversational content. System messages omit avatars and use smaller text size to de-emphasize their presence relative to user and assistant contributions.
+
+```tsx
+// User message
+<Message
+  id="user-1"
+  role="user"
+  content="Hello, AI!"
+  timestamp={new Date()}
+/>
+
+// Assistant message with reasoning
+<Message
+  id="ai-1"
+  role="assistant"
+  content="Hello! I'm here to help."
+  timestamp={new Date()}
+  status="complete"
+  reasoning="The user is greeting me, so I should respond warmly and offer assistance."
+/>
+
+// System message
+<Message
+  id="sys-1"
+  role="system"
+  content="Conversation started at 10:30 AM"
+  showTimestamp={false}
+/>
+```
+
+## Streaming Content Support
+
+The Message component provides optimized support for streaming AI responses, where content arrives incrementally over time. The status prop controls the visual representation of streaming content, with the 'streaming' status enabling visual indicators that communicate active generation.
+
+Streaming content updates are optimized through the shouldUpdate prop, which allows parent components to control when child components re-render. This optimization prevents unnecessary rendering cycles during rapid content updates while ensuring users see content updates promptly.
+
+```tsx
+const [content, setContent] = useState('');
+const [status, setStatus] = useState<'streaming' | 'complete'>('streaming');
+
+<Message
+  id="streaming-msg"
+  role="assistant"
+  content={content}
+  status={status}
+  shouldUpdate={(prevProps) => {
+    // Only update if content changed
+    return prevProps.content !== content;
+  }}
+/>
+```
+
+The streaming status indicator includes both visual animation and text label, ensuring that users with visual impairments or color blindness can understand the current state. The indicator features a pulsing dot animation alongside the text "Generating..." to communicate active response generation.
+
+## Reasoning Content Display
+
+The Message component supports displaying AI reasoning content through the reasoning prop, implementing the RICH paradigm's focus on transparency in AI interactions. When reasoning content is provided, a collapsible section appears below the message bubble, showing the AI's thought process.
+
+This feature addresses user experience research indicating that showing AI reasoning reduces perceived wait times and increases user trust. The reasoning display uses a warning-color theme to visually distinguish it from the primary message content, and it supports aria-live announcements so screen readers can communicate reasoning updates.
+
+```tsx
+<Message
+  id="reasoning-msg"
+  role="assistant"
+  content="The answer is 42."
+  reasoning="I need to calculate the ultimate answer. After processing the context and analyzing the problem, I've determined that the answer is 42."
+  reasoningExpanded={false}
+/>
+```
+
+## Source Attribution
+
+The sources prop enables displaying attribution for AI-generated content that references external sources. This feature implements transparency in AI responses by showing users where information originated, supporting verification and further exploration.
+
+Sources render as clickable badges below the message content, each linking to the referenced material. The source display uses the primary brand color to indicate interactivity, and each link includes an ARIA label identifying the source title for screen reader users.
+
+```tsx
+<Message
+  id="sources-msg"
+  role="assistant"
+  content="According to the documentation..."
+  sources={[
+    { id: 's1', title: 'API Documentation', url: 'https://docs.example.com' },
+    { id: 's2', title: 'User Guide', url: 'https://guide.example.com' },
+  ]}
+/>
+```
+
+## Accessibility Features
+
+### ARIA Attributes
+
+The Message component implements comprehensive ARIA attributes to ensure full accessibility for assistive technology users. The component container uses role="article" to indicate a self-contained piece of content. The aria-label provides context about the message role and content. The aria-current attribute indicates when a message is actively streaming.
+
+Status indicators use role="status" for informational updates and role="alert" for error states, ensuring appropriate announcement behavior based on message importance. The sources section uses role="list" to identify the collection of links, with each source as role="listitem".
+
+### Keyboard Navigation
+
+All interactive elements within the Message component are keyboard accessible. Copy and regenerate buttons support Enter and Space key activation. Focus management ensures that users can navigate through conversation messages without losing context. Focus styles use high-contrast outlines that meet accessibility contrast requirements.
+
+### Screen Reader Announcements
+
+The component coordinates with parent Conversation components to provide appropriate screen reader announcements. New messages are announced through aria-live regions with polite priority, ensuring users are aware of incoming content without disrupting their current focus. Status changes trigger announcements so users understand when AI is actively generating responses.
+
+```tsx
+<Message
+  id="accessible-msg"
+  role="assistant"
+  content="Content with full accessibility support"
+  aria-label="Assistant message at 10:30 AM"
+  // Other props...
+/>
+```
+
+## Action Buttons
+
+### Copy Functionality
+
+The Message component includes built-in copy functionality for text content. When clicked, the button copies the message content to the clipboard and provides visual feedback indicating successful copy. The button announces its action to screen readers through an aria-pressed attribute and temporary status announcement.
+
+### Regenerate Functionality
+
+For assistant messages, the regenerate button enables users to request a new AI response. This feature supports retry patterns for error recovery or content refinement. The button appears only for assistant messages and when an onRegenerate callback is provided.
+
+### Custom Actions
+
+The actions prop enables complete customization of action buttons beyond the built-in copy and regenerate options. Custom actions render within the same toolbar region, maintaining consistent keyboard navigation and focus management.
+
+```tsx
+<Message
+  id="custom-actions"
+  role="assistant"
+  content="Custom actions example"
+  actions={
+    <button onClick={() => console.log('Custom action')}>
+      Custom Action
+    </button>
+  }
+  onCopy={() => console.log('Copied')}
+  onRegenerate={() => console.log('Regenerating')}
+/>
+```
+
+## Best Practices
+
+When implementing the Message component, several best practices ensure optimal user experience and accessibility. Always provide unique identifiers for each message to support accessibility features that track message order and enable navigation. Include timestamps for conversation context, but consider making them optional for interfaces where temporal information is less relevant.
+
+Use the reasoning prop thoughtfully to enhance transparency without overwhelming users with internal AI processing details. Consider providing a user preference for reasoning display visibility, allowing users who want detailed transparency to see reasoning while keeping the interface clean for others.
+
+When implementing custom actions, ensure they follow the same accessibility patterns as built-in actions, including keyboard activation, focus management, and ARIA labels. Test with screen readers to verify that custom actions are announced correctly and that focus movement follows logical patterns.
+
+## Related Components
+
+The Message component integrates with several other library components to create complete conversational experiences. The Conversation component provides the container for multiple Message instances with auto-scroll and accessibility coordination. The Sources component can be used independently for source attribution in other contexts. The PromptInput component handles user input that generates Message instances. The Suggestion component provides quick-reply options that result in Message submissions.

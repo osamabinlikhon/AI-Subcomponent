@@ -1,0 +1,273 @@
+# Suggestion
+
+The Suggestion component provides quick-reply chips that help users express their needs when interacting with AI systems. This component implements the Intention aspect of the RICH paradigm, addressing the challenge of helping users formulate effective queries while reducing the cognitive load associated with starting conversations.
+
+## Overview
+
+The Suggestion component renders a collection of clickable chips that represent suggested prompts or responses. These suggestions guide users toward effective AI interactions by providing examples of queries the AI can help with, common follow-up questions, or contextual options based on conversation state.
+
+The component architecture prioritizes simplicity and flexibility. Suggestions render as interactive elements that can be clicked to trigger actions, with visual styling that distinguishes them from regular content while maintaining visual harmony with the broader interface design. The component handles all rendering and interaction logic, requiring only the suggestion content and selection callback from parent components.
+
+The Intention principle recognizes that users often struggle to formulate effective queries for AI systems, particularly when exploring new capabilities. Suggestions bridge this gap by providing starting points that demonstrate AI capabilities while remaining easily customizable for specific application contexts.
+
+## Ant Design X Integration
+
+The Suggestion component aligns with Ant Design X's @ant-design/x Prompt component, which provides similar suggestion functionality within the Ant Design X ecosystem. Both components serve the purpose of guiding user input toward effective AI interactions, and they share compatible usage patterns for suggestion display.
+
+Ant Design X's Prompt component offers suggestion display integrated with the Input component, providing a cohesive suggestion experience. The Suggestion component provides equivalent functionality with additional customization options and independent usage outside of input contexts.
+
+```tsx
+import { Suggestion } from '@ai-subcomponent/ui';
+import { Prompt } from '@ant-design/x';
+
+// AI-Subcomponent Suggestion for flexible usage
+<Suggestion
+  suggestions={suggestedPrompts}
+  onSelect={handleSelect}
+/>
+
+// Ant Design X Prompt for integrated input experience
+<Prompt
+  suggestions={suggestedPrompts}
+  onSelect={handleSelect}
+/>
+```
+
+## Import
+
+```tsx
+import { Suggestion } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The fundamental usage pattern involves passing an array of suggestion strings and a selection callback to the Suggestion component. When users click a suggestion, the callback receives the suggestion text for processing, typically pre-filling an input field or triggering an action.
+
+```tsx
+import { Suggestion } from '@ai-subcomponent/ui';
+
+const initialSuggestions = [
+  'Explain quantum computing simply',
+  'Write a Python function for sorting',
+  'What are the best practices for React hooks?',
+];
+
+export default function SuggestionSection() {
+  const handleSelect = (suggestion) => {
+    console.log('Selected:', suggestion);
+  };
+
+  return (
+    <Suggestion
+      suggestions={initialSuggestions}
+      onSelect={handleSelect}
+    />
+  );
+}
+```
+
+## Props API
+
+### Core Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| suggestions | string[] | required | Array of suggestion texts to display |
+| onSelect | (suggestion: string) => void | required | Callback when a suggestion is clicked |
+| disabled | boolean | false | Whether suggestions are disabled |
+| variant | 'default' \| 'compact' \| 'boxed' | 'default' | Visual style variant |
+| className | string | undefined | Additional CSS classes |
+
+## Display Variants
+
+### Default Variant
+
+The default variant displays suggestions as rounded pills with subtle borders and hover effects. This variant uses generous padding and rounded corners that create a friendly, approachable appearance appropriate for most application contexts.
+
+```tsx
+<Suggestion
+  suggestions={prompts}
+  onSelect={handleSelect}
+  variant="default"
+/>
+```
+
+### Compact Variant
+
+The compact variant reduces visual density through smaller sizing and reduced padding. This variant suits interfaces with space constraints or contexts where multiple suggestion groups appear within the same view.
+
+```tsx
+<Suggestion
+  suggestions={manyPrompts}
+  onSelect={handleSelect}
+  variant="compact"
+/>
+```
+
+### Boxed Variant
+
+The boxed variant uses square corners and more prominent borders to create a distinctly structured appearance. This variant may be appropriate for technical applications or contexts where the casual appearance of default suggestions does not fit the interface design language.
+
+```tsx
+<Suggestion
+  suggestions={technicalPrompts}
+  onSelect={handleSelect}
+  variant="boxed"
+/>
+```
+
+## Features
+
+### Interactive Chips
+
+Each suggestion renders as an interactive chip that provides visual feedback on hover and focus. The hover state changes border color and text color to primary brand colors, creating clear indication that suggestions are interactive. The focus state provides visible outline for keyboard navigation.
+
+### Disabled State
+
+When the disabled prop is true, all suggestions render with reduced opacity and a not-allowed cursor, preventing interaction while clearly communicating that suggestions are currently unavailable. This state is useful during loading or when suggestions are not appropriate for the current conversation context.
+
+### Flexible Layout
+
+The component uses flex-wrap to handle suggestion overflow, automatically wrapping to new lines when suggestions exceed container width. This behavior ensures suggestions remain accessible regardless of container constraints while maintaining consistent spacing between chips.
+
+### Hover Effects
+
+Suggestions provide visual feedback through hover effects that reinforce interactivity. The border and text colors transition to primary brand colors on hover, creating visual continuity with other interactive elements in the interface.
+
+## Accessibility Features
+
+### Keyboard Navigation
+
+All suggestion chips are keyboard accessible, with standard button focus and activation behavior. Users can tab through suggestions sequentially and activate them with Enter or Space keys. Focus states use visible indicators that meet contrast requirements.
+
+### Screen Reader Support
+
+Each suggestion button includes appropriate ARIA labels that communicate the suggestion text to screen reader users. The component structure provides clear semantics that enable screen readers to announce the suggestion collection and navigate through individual suggestions.
+
+```tsx
+<Suggestion
+  suggestions={prompts}
+  onSelect={handleSelect}
+  aria-label="Suggested prompts"
+/>
+```
+
+### Focus Management
+
+Focus moves naturally through suggestions in document order, maintaining predictable behavior for keyboard users. When suggestions are disabled, focus skips disabled elements appropriately, maintaining efficient navigation.
+
+## Integration Patterns
+
+### With PromptInput
+
+The Suggestion component integrates naturally with the PromptInput component, providing quick-reply options that can pre-fill the input field. This integration supports the Intention principle by reducing friction in the query formulation process.
+
+```tsx
+import { PromptInput, Suggestion } from '@ai-subcomponent/ui';
+
+function ChatInputWithSuggestions() {
+  const [message, setMessage] = useState('');
+  const [suggestions, setSuggestions] = useState(contextualPrompts);
+
+  const handleSuggestionSelect = (suggestion) => {
+    setMessage(suggestion);
+  };
+
+  return (
+    <div>
+      <Suggestion
+        suggestions={suggestions}
+        onSelect={handleSuggestionSelect}
+      />
+      <PromptInput
+        value={message}
+        onChange={setMessage}
+        onSubmit={handleSubmit}
+      />
+    </div>
+  );
+}
+```
+
+### Dynamic Suggestions
+
+Suggestions can be updated dynamically based on conversation state, user input, or other contextual factors. This enables applications to provide relevant suggestions that adapt to the current interaction context.
+
+```tsx
+function ContextualSuggestions({ conversationState }) {
+  const suggestions = useMemo(() => {
+    switch (conversationState.stage) {
+      case 'greeting':
+        return ['Tell me about your capabilities', 'Help me with a task', 'Show me examples'];
+      case 'clarification':
+        return ['Yes, that is correct', 'No, I meant something else', 'Tell me more'];
+      case 'completion':
+        return ['Ask another question', 'Start a new topic', 'Show conversation history'];
+      default:
+        return defaultSuggestions;
+    }
+  }, [conversationState.stage]);
+
+  return (
+    <Suggestion
+      suggestions={suggestions}
+      onSelect={handleSelection}
+    />
+  );
+}
+```
+
+### Following Messages
+
+Suggestions often appear after assistant messages to guide users toward effective follow-up questions. This pattern maintains conversation flow by providing clear next steps while respecting user agency to pursue their own directions.
+
+```tsx
+<Message
+  role="assistant"
+  content={
+    <>
+      <p>Here is the information you requested...</p>
+      <Suggestion
+        suggestions={followUpPrompts}
+        onSelect={handleFollowUp}
+      />
+    </>
+  }
+/>
+```
+
+## Use Cases
+
+### Initial Conversation
+
+Suggestions at conversation start help users discover AI capabilities by providing examples of queries that the system can handle effectively. These suggestions should span different capability areas to demonstrate the breadth of available functionality.
+
+### Contextual Guidance
+
+Suggestions during conversations provide context-aware guidance based on the current discussion topic. When discussing a specific subject, suggestions can offer related subtopics, clarification requests, or depth-increasing follow-up questions.
+
+### Form Completion
+
+In structured interaction contexts, suggestions can help users complete forms or provide required information by offering examples of valid inputs. This reduces friction in data collection while maintaining flexibility for user input.
+
+### Error Recovery
+
+Suggestions can guide users toward recovery when errors occur or when input is unclear. Suggestions that clarify expected input formats or common error resolutions help users self-service without requiring support intervention.
+
+## Best Practices
+
+When implementing Suggestion, consider the following guidelines for optimal user experience and accessibility. Keep suggestion text concise and action-oriented, typically under 50 characters. Longer suggestions can wrap awkwardly and may be less effective at conveying their purpose quickly.
+
+Limit the number of suggestions to a reasonable range (typically 3-6) to avoid overwhelming users. If more suggestions are available, consider using categories or allowing users to request additional suggestions.
+
+Order suggestions strategically, placing the most likely or highest-value suggestions in the first positions. Consider using user data or interaction patterns to personalize suggestion ordering for returning users.
+
+Test suggestions with representative users to verify they effectively guide interactions. Suggestions that seem obvious to developers may not be intuitive to users, and real-world testing often reveals opportunities for improvement.
+
+For accessibility, ensure suggestions are keyboard navigable and announced clearly to screen readers. Test with various input methods to verify all users can effectively access and activate suggestions.
+
+## Related Components
+
+The Suggestion component integrates with several other library components to create complete conversational experiences. The PromptInput component commonly displays suggestions above or below the input field. The Message component can include suggestions as part of assistant response content. The Conversation component coordinates suggestion display as part of the complete conversation interface.
+
+The component also complements Ant Design X's @ant-design/x Prompt component, enabling developers to choose between implementations or use different components for different suggestion contexts within the same application.

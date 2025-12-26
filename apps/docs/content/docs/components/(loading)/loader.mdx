@@ -1,0 +1,324 @@
+# Loader
+
+The Loader component provides visual feedback for loading and processing states within AI interfaces. This component implements the Confirmation aspect of the RICH paradigm, addressing the need to communicate system status during AI operations that require processing time.
+
+## Overview
+
+The Loader component renders animated indicators that communicate ongoing processes to users. AI applications frequently involve operations that require processing time, including model inference, data retrieval, and content generation. The Loader component provides clear visual feedback that keeps users informed during these operations, reducing uncertainty and improving the perceived responsiveness of the interface.
+
+The component supports multiple animation variants including spinner, dots, bars, and pulse patterns, enabling developers to choose the visual style that best fits their application context. Each variant uses CSS animations for smooth, performant rendering that does not interfere with other interface interactions.
+
+The component implements comprehensive accessibility features that ensure users of assistive technologies receive appropriate feedback about loading states. This includes proper ARIA roles, labels, and live region announcements that communicate loading progress to screen reader users.
+
+## Ant Design X Integration
+
+The Loader component is designed as a functional equivalent to Ant Design X's @ant-design/x Spin component. Both components provide loading state indicators for AI interfaces, sharing compatible usage patterns and visual design principles. The Loader component extends this foundation with additional animation variants and design token integration.
+
+Ant Design X's Spin component provides the core loading indicator functionality within the Ant Design X ecosystem. The Loader component offers compatible APIs with extended options for animation variety and customization. Applications can use Loader for new implementations while maintaining compatibility with existing Ant Design X patterns.
+
+```tsx
+import { Loader } from '@ai-subcomponent/ui';
+import { Spin } from 'antd';
+
+// AI-Subcomponent Loader with design token support
+<Loader variant="spinner" text="Processing..." />
+
+// Ant Design X Spin for standard loading states
+<Spin tip="Processing..." />
+```
+
+## Import
+
+```tsx
+import { Loader } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The fundamental usage pattern involves placing the Loader component where loading feedback is needed, with optional text to provide additional context about what is loading. The component renders an animated indicator that communicates ongoing processing.
+
+```tsx
+import { Loader } from '@ai-subcomponent/ui';
+
+export default function LoadingSection() {
+  return (
+    <div className="flex items-center gap-2">
+      <Loader variant="spinner" />
+      <span>Loading response...</span>
+    </div>
+  );
+}
+```
+
+## Props API
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| variant | 'spinner' \| 'dots' \| 'bars' \| 'pulse' | 'spinner' | Animation style for the loader |
+| size | 'sm' \| 'md' \| 'lg' | 'md' | Size of the loader indicator |
+| color | 'primary' \| 'white' \| 'gray' | 'primary' | Color theme for the loader |
+| text | string | undefined | Optional text label to display |
+| className | string | undefined | Additional CSS classes |
+
+## Animation Variants
+
+### Spinner
+
+The spinner variant displays a rotating ring that indicates ongoing processing. This is the most universally recognized loading indicator, making it appropriate for general-purpose loading states. The spinner uses border animation with a transparent section that creates the rotation effect.
+
+```tsx
+<Loader variant="spinner" />
+```
+
+The spinner is well-suited for operations that have indeterminate duration, such as API requests or model inference. The continuous rotation provides visual feedback that processing continues without implying a specific time remaining.
+
+### Dots
+
+The dots variant displays three animated dots that bounce in sequence, creating a playful rhythm that adds visual interest to loading states. This variant works well for consumer-facing applications or contexts where a more friendly visual tone is appropriate.
+
+```tsx
+<Loader variant="dots" text="Thinking..." />
+```
+
+The bouncing animation draws attention without demanding focused viewing, making dots suitable for secondary loading states or loading contexts where users should feel encouraged to continue exploring other interface elements.
+
+### Bars
+
+The bars variant displays five vertical bars of varying heights that animate in a wave pattern. This variant provides a more substantial visual presence than dots or spinner, making it appropriate for primary loading states where clear feedback is essential.
+
+```tsx
+<Loader variant="bars" size="lg" />
+```
+
+The wave animation creates a sense of progress without providing specific duration information, balancing the need for feedback with honest uncertainty about processing time.
+
+### Pulse
+
+The pulse variant displays a single element that expands and contracts, creating a breathing effect that communicates ongoing activity. This subtle animation is appropriate for background loading states or situations where more assertive loaders would distract from content.
+
+```tsx
+<Loader variant="pulse" color="gray" />
+```
+
+The gentle pulse animation works well for loading states that may persist for extended periods, as it maintains visual presence without becoming tiresome to view repeatedly.
+
+## Size Options
+
+### Small
+
+The small size creates compact indicators appropriate for inline loading states within buttons, form fields, or other constrained spaces. Small loaders maintain animation clarity while minimizing visual impact on surrounding content.
+
+```tsx
+<Loader variant="spinner" size="sm" />
+```
+
+### Medium
+
+The medium size provides standard loading indicators appropriate for most use cases. This is the default size, balancing visibility with space efficiency.
+
+```tsx
+<Loader variant="spinner" size="md" />
+```
+
+### Large
+
+The large size creates prominent loading indicators appropriate for full-page loading states or primary loading contexts where maximum visibility is required.
+
+```tsx
+<Loader variant="spinner" size="lg" />
+```
+
+## Color Options
+
+### Primary
+
+The primary color uses the application's primary brand color, creating visual consistency with other interface elements that use the same color token.
+
+```tsx
+<Loader variant="spinner" color="primary" />
+```
+
+### White
+
+The white color creates light-colored indicators appropriate for display on dark backgrounds. This option is essential for loading states within dark-themed interface sections or modal dialogs.
+
+```tsx
+<Loader variant="spinner" color="white" />
+```
+
+### Gray
+
+The gray color creates neutral indicators that blend with most interface contexts without competing for attention. This option is appropriate for secondary loading states or contexts where a subtle appearance is preferred.
+
+```tsx
+<Loader variant="spinner" color="gray" />
+```
+
+## Design Tokens
+
+The Loader component uses design tokens from the library's token system to ensure visual consistency with other components. The color props map to design token values, and the component can be customized further through CSS custom properties.
+
+```tsx
+import { useDesignTokens } from '@ai-subcomponent/ui';
+
+function CustomLoader() {
+  const tokens = useDesignTokens();
+  
+  return (
+    <Loader
+      variant="spinner"
+      style={{
+        '--loader-color': tokens.colorPrimary,
+      }}
+    />
+  );
+}
+```
+
+## Accessibility Features
+
+### ARIA Roles
+
+The Loader component uses role="status" to indicate to assistive technologies that the component provides status information. This role ensures screen readers announce the loading state appropriately without interrupting the user's current focus.
+
+```tsx
+<Loader
+  variant="spinner"
+  text="Loading results..."
+  role="status"
+  aria-live="polite"
+/>
+```
+
+### Accessible Labels
+
+Each loader variant includes appropriate aria-label attributes that describe the loading animation to screen reader users. These labels communicate not just that loading is occurring, but the nature of the animation being displayed.
+
+```tsx
+<Loader
+  variant="spinner"
+  aria-label="Loading spinner animation"
+/>
+
+<Loader
+  variant="dots"
+  aria-label="Loading dots animation"
+/>
+```
+
+### Live Region Announcements
+
+The component includes an aria-live region that announces loading state changes and provides context about what is loading. The live region uses polite priority to avoid interrupting the user's current activity while ensuring they remain informed about ongoing processes.
+
+```tsx
+<Loader
+  text="Analyzing your request..."
+  aria-live="polite"
+/>
+```
+
+### Screen Reader Only Text
+
+For additional context, the component includes screen reader only text that provides verbose loading information. This text is hidden visually but announced to screen reader users, ensuring they receive complete information about the loading state.
+
+```tsx
+<Loader
+  text="Generating response"
+/>
+// Screen readers announce: "Generating response. Content is loading."
+```
+
+## Usage Patterns
+
+### Inline Loading
+
+Use inline loaders within buttons, form fields, or other compact spaces to indicate that an action is processing without significantly altering the interface layout.
+
+```tsx
+<button disabled>
+  <Loader variant="spinner" size="sm" />
+  Processing...
+</button>
+```
+
+### Block Loading
+
+Use block-level loaders when replacing entire content sections during loading. Block loaders typically include descriptive text and may use larger sizes for maximum visibility.
+
+```tsx
+<div className="py-8">
+  <Loader variant="bars" text="Loading conversation..." />
+</div>
+```
+
+### Overlay Loading
+
+Use overlay loaders when loading blocks the entire interface or a significant portion. Overlay loaders often combine with a semi-transparent backdrop that prevents interaction with underlying content during loading.
+
+```tsx
+<div className="relative">
+  <div className="opacity-50">
+    {/* Disabled content */}
+  </div>
+  <div className="absolute inset-0 flex items-center justify-center">
+    <Loader variant="spinner" size="lg" text="Loading..." />
+  </div>
+</div>
+```
+
+### Streaming Response Loading
+
+During AI streaming responses, loaders communicate that generation is in progress while content streams in. The loader typically appears within the message area where the response will appear.
+
+```tsx
+<Message
+  role="assistant"
+  content={<Loader variant="pulse" text="Generating response..." />}
+  status="streaming"
+/>
+```
+
+## Integration with Conversation
+
+The Loader component integrates with conversation interfaces to provide feedback during AI response generation. The component can appear within message areas, as a typing indicator, or as a replacement for content being loaded.
+
+```tsx
+import { Conversation, Message, Loader } from '@ai-subcomponent/ui';
+
+function StreamingConversation({ messages, isStreaming }) {
+  return (
+    <Conversation messages={messages}>
+      {isStreaming && (
+        <Message
+          role="assistant"
+          content={
+            <Loader
+              variant="pulse"
+              text="AI is thinking..."
+            />
+          }
+          status="streaming"
+        />
+      )}
+    </Conversation>
+  );
+}
+```
+
+## Best Practices
+
+When implementing Loader, consider the following guidelines for optimal user experience and accessibility. Provide descriptive text when possible, as this gives users context about what is loading rather than just indicating that something is happening.
+
+Choose animation variants appropriate for your application context. Spinner variants work well for general-purpose loading, while dots or pulse variants may be more appropriate for consumer-facing or secondary loading contexts.
+
+Consider animation duration and performance. The component uses CSS animations that perform well, but avoid using multiple large loaders simultaneously as this can affect overall interface performance on lower-powered devices.
+
+For accessibility, always provide meaningful text labels that describe what is loading. Test with screen readers to verify that loading states are announced appropriately. Consider whether loading states should use assertive live regions for critical updates.
+
+Avoid using loading states for operations that complete quickly (under 200ms), as the appearance of loading indicators can make interfaces feel slower than they are. Consider using skeleton screens for content loading instead of loaders when the content structure is known.
+
+## Related Components
+
+The Loader component integrates with several other library components to create complete conversational experiences. The Message component can display loader content during streaming responses. The Conversation component coordinates loading states as part of the complete conversation interface. The Shimmer component provides alternative loading visualization through skeleton patterns.
+
+The component also complements Ant Design X's @ant-design/x Spin component, enabling developers to choose between implementations or use different components for different loading contexts within the same application.

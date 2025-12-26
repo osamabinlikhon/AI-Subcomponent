@@ -1,0 +1,142 @@
+# Conversation Component
+
+The Conversation component provides the core interface for displaying chat interactions in AI applications. This component implements the Conversation aspect of the RICH paradigm, focusing on clear, accessible, and performant message display.
+
+## Overview
+
+The Conversation component serves as a container for chat messages, managing the display of user and AI messages in a chronological timeline. It provides essential functionality for conversational interfaces, including message grouping, auto-scrolling, and accessibility features that announce new messages to screen readers.
+
+## Import
+
+```tsx
+import { Conversation } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The Conversation component accepts an array of messages and renders them in a scrollable container. Messages are automatically formatted based on their role (user or assistant), and the component handles the visual distinction between different message types.
+
+```tsx
+import { Conversation } from '@ai-subcomponent/ui';
+
+const messages = [
+  {
+    id: '1',
+    role: 'user',
+    content: 'Hello, I need help with my order',
+    timestamp: new Date(),
+  },
+  {
+    id: '2',
+    role: 'assistant',
+    content: 'I would be happy to help you with your order. Could you please provide your order number?',
+    timestamp: new Date(),
+  },
+];
+
+export default function ChatInterface() {
+  return <Conversation messages={messages} />;
+}
+```
+
+## API Reference
+
+### Props
+
+The Conversation component accepts the following props to customize its behavior and appearance:
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| messages | Message[] | required | Array of message objects to display |
+| variant | 'default' \| 'compact' \| 'bubbles' | 'default' | Visual style variant for the conversation |
+| showTimestamps | boolean | true | Whether to display message timestamps |
+| autoScroll | boolean | true | Whether to auto-scroll to new messages |
+| loadingId | string \| null | null | ID of message currently being generated |
+| onRetry | ((id: string) => void) \| undefined | undefined | Callback when retry is clicked |
+| onCopy | ((content: string) => void) \| undefined | undefined | Callback when copy is clicked |
+| className | string \| undefined | undefined | Additional CSS classes |
+
+### Message Interface
+
+Messages passed to the Conversation component must conform to the following interface:
+
+```typescript
+interface Message {
+  id: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  timestamp: Date;
+  status?: 'sent' | 'loading' | 'streaming' | 'error';
+  sources?: Source[];
+  reasoningContent?: string;
+}
+```
+
+## Variants
+
+### Default Variant
+
+The default variant displays messages in a clean, readable format with clear distinction between user and assistant messages. User messages appear on the right side with a primary color background, while assistant messages appear on the left with a neutral background.
+
+### Compact Variant
+
+The compact variant reduces spacing and font sizes to display more content in limited screen space. This variant is ideal for mobile devices or side-panel chat interfaces where space is constrained.
+
+### Bubbles Variant
+
+The bubbles variant uses speech bubble styling for messages, with rounded corners and tail indicators that point toward the sender. This variant provides a more casual, modern appearance suitable for consumer-facing chat applications.
+
+## Accessibility
+
+The Conversation component implements comprehensive accessibility features to ensure users of assistive technologies can effectively participate in conversations. The component uses an aria-live region with polite politeness to announce new messages to screen readers as they appear. Each message container has role="log" to indicate it contains log entries. The auto-scroll behavior can be controlled via keyboard shortcuts, and focus is managed appropriately when new messages arrive.
+
+The component also provides keyboard navigation between messages, allowing users to review previous messages without losing their place in the conversation. Status indicators for loading and streaming states are announced to screen readers, ensuring users know when the AI is responding.
+
+## Examples
+
+### With Custom Actions
+
+```tsx
+<Conversation
+  messages={messages}
+  onRetry={(id) => console.log('Retry message:', id)}
+  onCopy={(content) => navigator.clipboard.writeText(content)}
+/>
+```
+
+### With Streaming Indicator
+
+```tsx
+<Conversation
+  messages={messages}
+  loadingId="current-streaming-message"
+/>
+```
+
+### With Sources
+
+```tsx
+const messagesWithSources = [
+  {
+    id: '1',
+    role: 'assistant',
+    content: 'Based on the documentation, you should use the useDesignTokens hook.',
+    timestamp: new Date(),
+    sources: [
+      { id: 's1', title: 'Design Tokens Guide', url: 'https://docs.example.com/tokens' }
+    ],
+  },
+];
+
+<Conversation messages={messagesWithSources} />
+```
+
+## Best Practices
+
+When using the Conversation component, consider the following best practices for optimal user experience. Group related messages together to help users follow the conversation flow. Use the loadingId prop during streaming responses to provide visual feedback. Implement the onRetry callback to allow users to regenerate responses when errors occur. Consider message length when choosing between variants; compact mode may truncate very long messages.
+
+For accessibility, always allow users to control auto-scroll behavior, as automatic movement can be disorienting. Provide alternative text for any images within messages. Ensure sufficient color contrast between message backgrounds and text content. Test with screen readers to verify that message announcements are working as expected.
+
+## Related Components
+
+The Conversation component works seamlessly with several other components in the library. The Message component can be used directly for more control over individual message rendering. The PromptInput component provides the input interface for user messages. The Suggestion component displays quick reply options. The Sources component shows attribution for AI-generated content.

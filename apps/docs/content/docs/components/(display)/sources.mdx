@@ -1,0 +1,261 @@
+# Sources
+
+The Sources component provides source attribution display for AI-generated content, enabling transparency in AI responses by showing users where information originated. This component implements the Conversation aspect of the RICH paradigm, ensuring that AI responses include proper attribution that helps users verify information and explore topics further.
+
+## Overview
+
+The Sources component renders a collection of reference links that attribute information within AI-generated responses. It supports multiple display variants, optional content snippets, favicon display for visual source identification, and accessibility features that ensure all users can access attribution information. The component handles common patterns in source attribution including numbered references, compact listings, and expandable collections.
+
+Transparency in AI interactions is increasingly recognized as essential for building user trust and enabling effective human-AI collaboration. The Sources component addresses this need by providing a clean, consistent interface for displaying attribution that balances completeness with visual restraint. Users can quickly identify sources that interest them while the interface remains uncluttered for responses with extensive citations.
+
+The component integrates naturally with the Message component, which can pass source data directly to Sources for rendering. This integration follows the Conversation principle by maintaining clear attribution connections between AI responses and their foundations in external information.
+
+## Ant Design X Integration
+
+The Sources component is designed as a functional equivalent to Ant Design X's @ant-design/x Citations component. Both components serve the same purpose of displaying attribution for AI-generated content, and they share compatible data structures and API patterns. This compatibility enables developers to choose between components or use them interchangeably within the same application.
+
+The component aligns with Ant Design X's design philosophy around transparency and attribution, implementing similar visual treatment for source links while offering additional customization options through the variant prop. Applications using Ant Design X's data management patterns can integrate Sources seamlessly, maintaining consistent attribution display across different interface sections.
+
+```tsx
+import { Sources } from '@ai-subcomponent/ui';
+import { Citations } from '@ant-design/x';
+
+// Both components accept compatible source formats
+const sources = [
+  { id: 's1', title: 'API Documentation', url: 'https://docs.example.com' },
+  { id: 's2', title: 'User Guide', url: 'https://guide.example.com' },
+];
+
+// Use AI-Subcomponent Sources
+<Sources sources={sources} />
+
+// Or Ant Design X Citations
+<Citations items={sources} />
+```
+
+## Import
+
+```tsx
+import { Sources } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The fundamental usage pattern involves passing an array of source objects to the Sources component, which handles all rendering and formatting internally. Sources render as clickable links that open in new tabs, with visual indicators that distinguish them from regular content.
+
+```tsx
+import { Sources } from '@ai-subcomponent/ui';
+
+const attributionSources = [
+  {
+    id: 'source-1',
+    title: 'React Documentation',
+    url: 'https://react.dev',
+  },
+  {
+    id: 'source-2',
+    title: 'TypeScript Handbook',
+    url: 'https://www.typescriptlang.org/docs',
+  },
+];
+
+export default function AttributionSection() {
+  return <Sources sources={attributionSources} />;
+}
+```
+
+## Props API
+
+### Core Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| sources | Source[] | required | Array of source objects to display |
+| variant | 'default' \| 'compact' \| 'numbered' | 'default' | Visual style variant for source display |
+| showSnippets | boolean | false | Whether to display source content snippets |
+| maxItems | number | undefined | Maximum number of sources to display |
+| className | string | undefined | Additional CSS classes |
+
+### Source Interface
+
+```typescript
+interface Source {
+  id: string;
+  title: string;
+  url?: string;
+  snippet?: string;
+  favicon?: string;
+}
+```
+
+The Source interface defines the structure for attribution data. Each source requires a unique identifier and title, with optional URL for link functionality, snippet for preview content, and favicon for visual identification.
+
+## Display Variants
+
+### Default Variant
+
+The default variant presents sources in a vertical list format with generous spacing and clear visual hierarchy. Each source displays as a card-like row with favicon, title, and external link indicator. This variant is appropriate for primary attribution display where sources are a significant part of the user experience.
+
+```tsx
+<Sources
+  sources={sources}
+  variant="default"
+  showSnippets={true}
+/>
+```
+
+### Compact Variant
+
+The compact variant reduces visual density to enable more sources to fit within limited space. Sources render as smaller chips or badges with truncated titles and reduced padding. This variant suits sidebar displays, mobile interfaces, or responses with extensive citations where space is constrained.
+
+```tsx
+<Sources
+  sources={manySources}
+  variant="compact"
+/>
+```
+
+### Numbered Variant
+
+The numbered variant adds numeric indicators to each source, supporting academic or technical contexts where inline numeric citations are expected. The numbers appear as badges before each source, creating clear reference points that users can match to inline citations within the response content.
+
+```tsx
+<Sources
+  sources={sources}
+  variant="numbered"
+/>
+```
+
+## Features
+
+### Favicon Display
+
+The Sources component automatically retrieves and displays favicons for source URLs, providing visual identification that helps users recognize sources they know. When a source includes a favicon property, that image renders directly. When no favicon is provided but a URL exists, the component attempts to fetch the favicon from Google s2 service based on the domain name.
+
+Favicon display is gracefully handled for sources without URLs or with favicon fetch failures, falling back to a simple display without the favicon element. This graceful degradation ensures the interface remains functional regardless of source data completeness.
+
+```tsx
+<Sources
+  sources={[
+    {
+      id: 's1',
+      title: 'Official Documentation',
+      url: 'https://docs.example.com',
+      favicon: '/favicon.ico',
+    },
+    {
+      id: 's2',
+      title: 'Community Wiki',
+      url: 'https://wiki.example.org',
+      // favicon will be auto-fetched
+    },
+  ]}
+/>
+```
+
+### Content Snippets
+
+When showSnippets is enabled, sources display an additional snippet line showing relevant content from the source. This feature helps users understand what information each source provides before clicking through, enabling informed decisions about which sources to explore in depth.
+
+Snippets are displayed with a maximum line clamp to prevent them from dominating the visual space. The snippet text appears in a muted color that distinguishes it from the source title while maintaining readability.
+
+```tsx
+<Sources
+  sources={[
+    {
+      id: 's1',
+      title: 'React Hooks Guide',
+      url: 'https://react.dev/hooks',
+      snippet: 'Hooks are functions that let you use state and other React features...',
+    },
+  ]}
+  showSnippets={true}
+/>
+```
+
+### Maximum Items Display
+
+The maxItems prop controls how many sources display before truncation. When the source array exceeds this limit, the specified number renders with a "+N more" indicator showing remaining sources. This feature prevents overwhelming displays while providing indication of additional attribution available.
+
+```tsx
+// Show first 3 sources with indicator for remaining
+<Sources
+  sources={manySources}
+  maxItems={3}
+/>
+// Output: Source 1, Source 2, Source 3, +7 more sources
+```
+
+### External Link Indicators
+
+Each source link includes an external link icon that clearly indicates clicking will navigate away from the current application. This visual cue supports informed user decisions and aligns with accessibility guidelines for distinguishing external links.
+
+## Accessibility Features
+
+### Semantic Structure
+
+The Sources component uses proper semantic HTML to communicate structure to assistive technologies. The container includes a heading that labels the attribution section, and each source renders as a link within a structured container. This semantic foundation enables screen reader users to navigate and understand the attribution content.
+
+### ARIA Attributes
+
+Links include descriptive aria-label attributes that identify each source by title, ensuring users understand where each link will navigate. The "more" indicator includes text that communicates the count of hidden sources, enabling users to understand the full scope of attribution even when not all sources display.
+
+### Keyboard Navigation
+
+All source links are fully keyboard accessible, with standard link navigation behavior. Users can tab through sources sequentially and activate links with Enter key. Focus states use visible indicators that meet contrast requirements, ensuring keyboard users can track their position within the attribution list.
+
+```tsx
+<Sources
+  sources={sources}
+  aria-label="Sources for this response"
+/>
+```
+
+## Integration with Message
+
+The Sources component integrates naturally with the Message component for seamless attribution display within conversations. When a message includes sources data, the Sources component renders below the message content with appropriate styling and spacing.
+
+```tsx
+import { Message, Sources } from '@ai-subcomponent/ui';
+
+<Message
+  id="msg-1"
+  role="assistant"
+  content="Based on the documentation..."
+  sources={[
+    { id: 's1', title: 'API Docs', url: 'https://docs.example.com' },
+  ]}
+/>
+```
+
+The Message component handles the Sources integration automatically when sources data is present. For more control over attribution display, the Sources component can be used independently within message content rendering.
+
+## Use Cases
+
+### Research and Documentation
+
+For AI responses that synthesize information from multiple sources, the Sources component provides clear attribution that enables users to verify claims and explore topics further. Numbered variants support academic contexts where inline numeric citations are standard.
+
+### Technical Support
+
+When AI assistants provide solutions based on documentation or community knowledge, source attribution helps users understand where recommendations originate and provides paths to official resources for deeper understanding.
+
+### News and Current Events
+
+For applications that surface information about recent events, source attribution enables transparency about information origins while helping users evaluate reliability and explore multiple perspectives.
+
+## Best Practices
+
+When implementing the Sources component, consider the following guidelines for optimal user experience and accessibility. Always provide URLs when possible, as links are the primary value of source attribution. When URLs are not available, consider whether the source information provides sufficient value without link functionality.
+
+Keep source titles concise and descriptive, ideally under 50 characters. Long titles truncate in compact variants and can overwhelm the default variant. Consider providing shortened titles for display while keeping full titles in data structures for accessibility.
+
+When using snippets, ensure they provide meaningful context about the source content rather than generic descriptions. Effective snippets help users understand what each source contributes without requiring them to click through.
+
+Test source display with various screen sizes and concentrations of sources. The compact variant may be necessary for mobile interfaces or responses with extensive citations. Consider providing user preferences for variant selection in applications where attribution display varies significantly by context.
+
+## Related Components
+
+The Sources component integrates with several other library components to create complete conversational experiences. The Message component provides automatic Sources integration when sources data is present in message objects. The InlineCitation component offers an alternative approach for inline numeric citations. The Conversation component coordinates attribution display as part of the complete conversation interface.
+
+The component also complements Ant Design X's @ant-design/x Citations component, enabling developers to choose between implementations or use them for different attribution contexts within the same application.

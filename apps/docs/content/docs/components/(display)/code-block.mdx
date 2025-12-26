@@ -1,0 +1,286 @@
+# CodeBlock
+
+The CodeBlock component provides a rich code display interface with syntax highlighting preparation, line number support, copy functionality, and interactive features for expanding or collapsing lengthy code content. This component implements the Hybrid UI aspect of the RICH paradigm, addressing the challenge of displaying mixed content types that frequently appear in AI-generated responses.
+
+## Overview
+
+The CodeBlock component renders code content with a polished interface that supports common developer workflows including code copying, line reference, and content navigation. The component handles the visual presentation of code within conversational interfaces, creating clear distinction between code content and surrounding prose while maintaining visual consistency with the broader library design system.
+
+AI-generated responses frequently include code examples, technical documentation, and configuration snippets. The CodeBlock component addresses these patterns by providing a purpose-built display that handles code-specific requirements including monospaced typography, line numbering, and copy-to-clipboard functionality. The component architecture prioritizes both aesthetic presentation and functional utility, enabling users to effectively engage with code content within conversational contexts.
+
+The component integrates with Ant Design X's @ant-design/x-markdown streaming rendering engine, providing compatible patterns for code display within AI interfaces. This integration enables applications to combine AI-Subcomponent's CodeBlock with Ant Design X's markdown rendering for comprehensive rich content display.
+
+## Ant Design X Integration
+
+The CodeBlock component is designed to integrate seamlessly with Ant Design X's @ant-design/x-markdown component, which provides streaming markdown rendering for AI-generated content. While @ant-design/x-markdown handles the overall markdown parsing and streaming, CodeBlock provides a specialized interface for code blocks that offers enhanced interactivity and developer-focused features.
+
+The component follows compatible patterns with Ant Design X's approach to rich content display, maintaining consistent visual language while extending functionality for specific code-related use cases. Applications using @ant-design/x-markdown for general markdown rendering can incorporate CodeBlock for code sections that benefit from additional features like line highlighting and expand/collapse functionality.
+
+```tsx
+import { CodeBlock } from '@ai-subcomponent/ui';
+import { Markdown } from '@ant-design/x-markdown';
+
+// CodeBlock for interactive code display
+<CodeBlock
+  code={codeContent}
+  language="typescript"
+  filename="example.ts"
+  highlightLines={[5, 6, 7]}
+/>
+
+// @ant-design/x-markdown for general markdown
+<Markdown content={markdownContent} />
+```
+
+## Import
+
+```tsx
+import { CodeBlock } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The fundamental usage pattern involves passing code content and optional configuration to the CodeBlock component, which handles all rendering and interaction logic internally. The component renders code with a dark theme that provides comfortable reading for extended code content while maintaining visual contrast with surrounding interface elements.
+
+```tsx
+import { CodeBlock } from '@ai-subcomponent/ui';
+
+const exampleCode = `function greet(name: string): string {
+  return \`Hello, \${name}!\`;
+}
+
+console.log(greet("World"));`;
+
+export default function CodeExample() {
+  return <CodeBlock code={exampleCode} language="typescript" />;
+}
+```
+
+## Props API
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| code | string | required | The code content to display |
+| language | string | 'typescript' | Programming language for syntax indication |
+| filename | string | undefined | Optional filename to display in header |
+| showLineNumbers | boolean | true | Whether to display line numbers |
+| highlightLines | number[] | [] | Array of line numbers to highlight |
+| maxHeight | number | undefined | Maximum height before truncation |
+| showCopy | boolean | true | Whether to show copy button |
+| showLanguage | boolean | true | Whether to show language badge |
+| className | string | undefined | Additional CSS classes |
+
+## Features
+
+### Code Copy
+
+The CodeBlock component includes a copy button that enables users to quickly copy code content to their clipboard. When clicked, the button provides visual feedback indicating successful copy, with the icon changing to a checkmark for two seconds before reverting to the copy icon. This feedback pattern ensures users understand the copy action completed successfully.
+
+```tsx
+<CodeBlock
+  code={configCode}
+  language="json"
+  showCopy={true}
+/>
+```
+
+### Line Numbers
+
+Line numbers display by default alongside code content, enabling developers to reference specific lines during discussion or code review. Line numbers use a muted color that distinguishes them from code content while maintaining readability. The line number column maintains consistent width regardless of line count, preventing layout shifts as users scroll through code.
+
+```tsx
+<CodeBlock
+  code={longCode}
+  showLineNumbers={true}
+/>
+```
+
+### Line Highlighting
+
+The highlightLines prop enables visual emphasis for specific lines within the code content. Highlighted lines receive a subtle blue background that draws attention without overwhelming the code presentation. This feature supports common developer workflows including emphasizing key functionality, marking changes, or highlighting areas requiring attention.
+
+```tsx
+<CodeBlock
+  code={componentCode}
+  highlightLines={[12, 13, 14]}
+  language="typescript"
+/>
+// Lines 12-14 will be highlighted
+```
+
+### Filename Display
+
+When a filename is provided, it displays in the component header alongside decorative window controls that mimic code editor aesthetics. The filename provides context for the code content, helping users understand what file or module the code represents. This contextual information is particularly valuable when multiple code examples appear within a single conversation.
+
+```tsx
+<CodeBlock
+  code={reactComponent}
+  filename="UserProfile.tsx"
+  language="typescript"
+/>
+```
+
+### Language Badge
+
+A language badge displays in the header indicating the programming language of the code content. This badge helps users quickly identify the code type and set appropriate expectations for syntax and conventions. The badge uses a neutral color scheme that indicates language without competing with the code content for visual attention.
+
+```tsx
+<CodeBlock
+  code={pythonScript}
+  language="python"
+  showLanguage={true}
+/>
+```
+
+### Expand and Collapse
+
+When maxHeight is specified and the code content exceeds that height, the component provides an expand/collapse toggle that allows users to view full content on demand. The collapsed state shows a truncated preview with a "Show all N lines" button, while the expanded state shows all content with a "Show less" button. This pattern balances information access with interface space management.
+
+```tsx
+<CodeBlock
+  code={ lengthyConfiguration }
+  maxHeight={300}
+  language="yaml"
+/>
+```
+
+### Window Controls
+
+The component header includes decorative window controls mimicking popular code editor interfaces. These controls provide familiar visual cues that reinforce the code-focused purpose of the component while creating visual interest. The controls are purely decorative and do not provide interactive functionality.
+
+## Variants and Customization
+
+### Header Configuration
+
+The component header can be configured through multiple props to show or hide different elements. Applications can disable the copy button, language badge, or filename display based on interface requirements or user preferences. When all header elements are hidden through configuration, the header section itself does not render, creating a simpler code-only display.
+
+```tsx
+// Minimal header
+<CodeBlock
+  code={simpleCode}
+  showCopy={false}
+  showLanguage={false}
+/>
+
+// Full header
+<CodeBlock
+  code={detailedCode}
+  filename="full-example.ts"
+  showCopy={true}
+  showLanguage={true}
+/>
+```
+
+### Height Constraints
+
+The maxHeight prop enables controlled expansion behavior for lengthy code content. Without maxHeight, code content expands to show all lines within the scrollable container. With maxHeight specified, the container enforces that maximum and provides toggle functionality for full content access.
+
+```tsx
+// No height constraint - scrolls within container
+<CodeBlock code={code} />
+
+// Height constraint with expand/collapse
+<CodeBlock code={longCode} maxHeight={400} />
+```
+
+## Accessibility Features
+
+### Keyboard Navigation
+
+All interactive elements within the CodeBlock component are keyboard accessible. The copy button responds to Enter and Space key activation. The expand/collapse toggle supports keyboard activation. Focus management ensures keyboard users can navigate through code content without losing context.
+
+### Screen Reader Support
+
+The component includes appropriate ARIA labels and announcements for screen reader users. The copy button announces successful copy actions. The language badge provides accessible identification of code type. Line numbers are announced when users navigate through code content, providing context for line-specific references.
+
+### Visual Accessibility
+
+The color scheme meets contrast ratio requirements for text readability. The syntax color palette avoids relying solely on color to distinguish syntax elements, with sufficient brightness differences that support users with color vision differences. Focus indicators use high-contrast outlines that meet accessibility requirements.
+
+```tsx
+<CodeBlock
+  code={code}
+  aria-label="TypeScript code example"
+/>
+```
+
+## Integration Patterns
+
+### With Message Component
+
+The CodeBlock component integrates with the Message component for seamless code display within conversations. When message content includes code blocks, the CodeBlock component can be used to render those sections with full interactivity while maintaining visual consistency with the surrounding message.
+
+```tsx
+import { Message, CodeBlock } from '@ai-subcomponent/ui';
+
+<Message
+  id="msg-1"
+  role="assistant"
+  content={
+    <>
+      <p>Here is an example of the component:</p>
+      <CodeBlock
+        code={exampleCode}
+        language="typescript"
+        filename="Component.tsx"
+      />
+    </>
+  }
+/>
+```
+
+### With Markdown Rendering
+
+For applications using markdown rendering, CodeBlock can be used alongside markdown components to provide enhanced code display where needed. While markdown renderers typically provide basic code block rendering, CodeBlock offers additional features that may be valuable for code-heavy responses.
+
+```tsx
+import { CodeBlock } from '@ai-subcomponent/ui';
+import { Markdown } from '@ant-design/x-markdown';
+
+function ResponseDisplay({ response }) {
+  return (
+    <div>
+      <Markdown content={response.prose} />
+      {response.codeExamples.map((example, i) => (
+        <CodeBlock
+          key={i}
+          code={example.code}
+          language={example.language}
+          filename={example.filename}
+          highlightLines={example.highlights}
+        />
+      ))}
+    </div>
+  );
+}
+```
+
+## Use Cases
+
+### Technical Documentation
+
+When AI assistants provide technical documentation, CodeBlock enables clear presentation of code examples, configuration snippets, and API references. Line numbers support documentation workflows where specific lines are referenced in surrounding prose.
+
+### Programming Assistance
+
+For AI coding assistants, CodeBlock provides the interface for displaying generated code with proper formatting and copy functionality. Filename display provides context about what the code represents, and expand/collapse functionality handles lengthy code generation gracefully.
+
+### Learning and Education
+
+Educational AI applications benefit from CodeBlock's highlighting features, which can emphasize key concepts or important lines within learning examples. The clean visual presentation supports focus on code content without distraction.
+
+## Best Practices
+
+When implementing CodeBlock, consider the following guidelines for optimal user experience. Provide language specification for all code content, as the language badge sets user expectations for syntax and conventions. Use filenames when code represents a specific file, as this context aids understanding and retention.
+
+Consider whether line highlighting adds value for your use case. Highlighting is most valuable when drawing attention to specific concepts or changes. Overuse of highlighting reduces its effectiveness as an emphasis mechanism.
+
+Test code display with realistic content lengths and ensure maxHeight constraints are appropriate for your interface. Consider whether expand/collapse functionality supports or complicates user workflows for your specific application context.
+
+For accessibility, test with screen readers to verify code content is accessible and navigable. Ensure keyboard users can access all interactive features including copy and expand/collapse. Verify color contrast meets requirements across the syntax color palette.
+
+## Related Components
+
+The CodeBlock component integrates with several other library components to create complete conversational experiences. The Message component provides the container for code blocks within conversations. The Artifact component can wrap CodeBlock for additional context and interactive features. The Sources component provides attribution for code sourced from documentation or external references.
+
+The component also complements Ant Design X's @ant-design/x-markdown component, which provides general markdown rendering with basic code block support. Applications can use @ant-design/x-markdown for general content while incorporating CodeBlock for code sections requiring enhanced features.

@@ -1,0 +1,161 @@
+# PromptInput Component
+
+The PromptInput component provides a sophisticated text input interface designed specifically for AI chat applications. This component implements the Intention aspect of the RICH paradigm, focusing on helping users express their needs clearly and efficiently.
+
+## Overview
+
+PromptInput extends the standard text area functionality with features tailored for conversational AI interactions. It supports multi-line input, keyboard shortcuts, suggested prompts, attachment handling, and comprehensive accessibility features. The component manages its own state while providing callbacks for integration with external systems.
+
+## Import
+
+```tsx
+import { PromptInput } from '@ai-subcomponent/ui';
+```
+
+## Basic Usage
+
+The PromptInput component provides a ready-to-use input interface that can be dropped into any chat application. It handles focus management, value changes, and submission events automatically.
+
+```tsx
+import { PromptInput } from '@ai-subcomponent/ui';
+
+export default function ChatInterface() {
+  const handleSubmit = (value) => {
+    console.log('Submitting:', value);
+  };
+
+  return (
+    <PromptInput
+      onSubmit={handleSubmit}
+      placeholder="Ask me anything..."
+    />
+  );
+}
+```
+
+## API Reference
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| onSubmit | (value: string) => void | required | Callback when user submits a message |
+| onChange | ((value: string) => void) \| undefined | undefined | Callback when input value changes |
+| value | string | '' | Controlled value for the input |
+| placeholder | string | 'Ask a question...' | Placeholder text when input is empty |
+| disabled | boolean | false | Whether the input is disabled |
+| suggestions | string[] | [] | Array of suggested prompts to display |
+| onSuggestionSelect | ((suggestion: string) => void) \| undefined | undefined | Callback when a suggestion is clicked |
+| maxLength | number | 4000 | Maximum character length |
+| rows | number | 1 | Minimum number of visible rows |
+| autoFocus | boolean | false | Whether to auto-focus on mount |
+| className | string \| undefined | undefined | Additional CSS classes |
+
+## Keyboard Shortcuts
+
+PromptInput supports several keyboard shortcuts for efficient interaction. Pressing Enter without modifiers submits the message when in single-line mode. Pressing Cmd+Enter or Ctrl+Enter creates a newline in single-line mode. Arrow Up and Arrow Down navigate through suggestions when they are displayed. Pressing Escape dismisses the suggestion dropdown.
+
+## Examples
+
+### With Suggestions
+
+```tsx
+import { PromptInput } from '@ai-subcomponent/ui';
+
+const suggestions = [
+  'Explain quantum computing simply',
+  'Write a Python function for sorting',
+  'What are the best practices for React hooks?',
+];
+
+export default function ChatWithSuggestions() {
+  const handleSuggestionSelect = (suggestion) => {
+    console.log('Selected:', suggestion);
+  };
+
+  return (
+    <PromptInput
+      placeholder="Ask me anything..."
+      suggestions={suggestions}
+      onSuggestionSelect={handleSuggestionSelect}
+    />
+  );
+}
+```
+
+### Controlled Input
+
+```tsx
+import { PromptInput } from '@ai-subcomponent/ui';
+import { useState } from 'react';
+
+export default function ControlledInput() {
+  const [value, setValue] = useState('');
+
+  return (
+    <PromptInput
+      value={value}
+      onChange={setValue}
+      onSubmit={(message) => {
+        console.log('Sending:', message);
+        setValue('');
+      }}
+      placeholder="Type your message..."
+    />
+  );
+}
+```
+
+### With Attachments
+
+The PromptInput component supports file attachments through an optional attachment interface. When attachments are enabled, users can click the attachment button to select files.
+
+```tsx
+<PromptInput
+  onSubmit={handleSubmit}
+  attachments={attachments}
+  onAttachmentsChange={setAttachments}
+/>
+```
+
+### Disabled State
+
+```tsx
+<PromptInput
+  onSubmit={handleSubmit}
+  disabled={isLoading}
+  placeholder={isLoading ? 'AI is thinking...' : 'Ask a question...'}
+/>
+```
+
+## Accessibility
+
+The PromptInput component is built with accessibility as a core requirement. The input element has an associated label for screen readers. The suggestions dropdown uses role="listbox" with proper keyboard navigation. All keyboard shortcuts are documented and announced to assistive technologies. Focus is managed appropriately when suggestions appear or disappear.
+
+The component implements the following ARIA attributes: aria-label for the input, aria-describedby for placeholder text, aria-expanded for suggestion visibility, aria-controls for the suggestion list, and aria-activedescendant for the currently selected suggestion.
+
+## Auto-resize Behavior
+
+The PromptInput component automatically adjusts its height based on content. As users type, the component expands to accommodate more lines of text. The minimum and maximum height can be controlled through the rows and CSS class props. When content exceeds the maximum height, a scrollbar appears within the input.
+
+## Loading State
+
+During AI response generation, the PromptInput can be disabled to prevent concurrent submissions. Consider providing a visual indicator that the AI is processing, and use clear placeholder text to indicate the current state.
+
+```tsx
+<PromptInput
+  onSubmit={handleSubmit}
+  disabled={isStreaming}
+  placeholder={isStreaming ? 'Generating response...' : 'Ask a question...'}
+/>
+```
+
+## Best Practices
+
+When implementing PromptInput, consider the following guidelines. Provide helpful placeholder text that guides users on what they can ask. Offer relevant suggestions based on the conversation context. Implement reasonable character limits to prevent abuse. Clear the input after submission to indicate the message was sent. Consider mobile users by supporting multi-line input on touch devices.
+
+For accessibility, always provide an associated label or aria-label. Ensure keyboard navigation works in both single-line and multi-line modes. Test with various screen readers to verify announcements are correct. Provide visual feedback for all keyboard interactions.
+
+## Related Components
+
+The PromptInput component integrates with several other components in the library. The Suggestion component provides quick-reply chips that work well with PromptInput. The Conversation component displays messages submitted through PromptInput. The Loader component can indicate processing states while PromptInput is disabled.
